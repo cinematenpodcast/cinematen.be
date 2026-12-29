@@ -11,7 +11,9 @@ import { slugFromEntryId, authorSlug, isCollectiveAuthor, buildPublisherSchema }
 import { franchiseName } from "../../lib/franchises";
 
 export async function getStaticPaths() {
-  const [reviews, nieuws] = await Promise.all([getCollection("reviews"), getCollection("nieuws")]);
+  const [reviewsRaw, nieuwsRaw] = await Promise.all([getCollection("reviews"), getCollection("nieuws")]);
+  const reviews = reviewsRaw.filter((r) => !r.data.draft);
+  const nieuws = nieuwsRaw.filter((r) => !r.data.draft);
 
   // Get unique named authors (schrijver field) from both collections — not
   // just reviews, so a real nieuws byline (added going forward, see
@@ -32,7 +34,7 @@ export async function getStaticPaths() {
 const { authorName } = Astro.props;
 const { slug } = Astro.params;
 
-const reviews = await getCollection("reviews");
+const reviews = (await getCollection("reviews")).filter((r) => !r.data.draft);
 const authorReviews = reviews
   .filter(r => r.data.schrijver?.toLowerCase() === authorName.toLowerCase())
   .sort((a, b) => new Date(b.data.date ?? 0).getTime() - new Date(a.data.date ?? 0).getTime());

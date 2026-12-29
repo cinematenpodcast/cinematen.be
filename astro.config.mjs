@@ -66,6 +66,9 @@ function buildTagCounts(collectionDir) {
     try {
       const content = readFileSync(join(process.cwd(), collectionDir, rel), "utf-8");
       const frontmatter = (content.match(/^---\r?\n([\s\S]*?)\r?\n---/) || [])[1] || "";
+      // Drafts render no page and are filtered out of the listing, so they must
+      // not count towards a tag page's indexability threshold either.
+      if (/^draft:\s*true\s*$/m.test(frontmatter)) continue;
       const line = frontmatter.match(/^tags:\s*(.*)$/m);
       if (!line) continue;
       let values = [];

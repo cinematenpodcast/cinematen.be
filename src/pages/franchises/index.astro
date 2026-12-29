@@ -7,7 +7,7 @@ import { getCollection } from "astro:content";
 import { HUB_ELIGIBLE, franchiseName } from "../../lib/franchises";
 
 const nieuws = (await getCollection("nieuws")).filter((post) => !post.data.draft);
-const reviews = await getCollection("reviews");
+const reviews = (await getCollection("reviews")).filter((post) => !post.data.draft);
 
 const hubs = [...HUB_ELIGIBLE]
   .map((slug) => {

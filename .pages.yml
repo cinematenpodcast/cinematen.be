@@ -136,6 +136,12 @@ content:
         type: string
         list: true
         required: false
+      - name: franchise
+        label: Franchise (taxonomie)
+        type: string
+        list: true
+        required: false
+        description: "Slugs uit de vaste lijst (bv. marvel, dc, star-wars, lord-of-the-rings) — zie src/lib/franchises.ts. Niet vrij invullen."
       - name: featured
         type: boolean
         required: false

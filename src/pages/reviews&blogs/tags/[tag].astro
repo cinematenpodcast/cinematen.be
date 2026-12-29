@@ -10,7 +10,7 @@ import { formatCardDate, ratingOutOfTen, slugFromEntryId } from "../../../lib/fo
 
 export async function getStaticPaths () {
   // Get all reviews from content collection
-  const allPostsRaw = await getCollection("reviews");
+  const allPostsRaw = (await getCollection("reviews")).filter((p) => !p.data.draft);
   const allPosts = allPostsRaw.map(post => ({
     url: `/reviews&blogs/${slugFromEntryId(post.id)}`,
     frontmatter: post.data,

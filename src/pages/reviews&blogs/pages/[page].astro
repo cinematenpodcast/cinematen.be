@@ -13,7 +13,7 @@ import { formatCardDate, ratingOutOfTen, slugFromEntryId } from "../../../lib/fo
 
 export async function getStaticPaths({ paginate }) {
     // Load all review posts
-    const allReviewPostsRaw = await getCollection("reviews");
+    const allReviewPostsRaw = (await getCollection("reviews")).filter((p) => !p.data.draft);
 
     // Sort posts by date in descending order
     const sortedPostsRaw = allReviewPostsRaw.sort((a, b) => {

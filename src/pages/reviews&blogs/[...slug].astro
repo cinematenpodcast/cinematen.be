@@ -8,7 +8,9 @@ import EmptySpaceL from "../../components/EmptySpaceL.astro";
 import { slugFromEntryId } from "../../lib/format";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("reviews");
+  // Drafts get no page at all, matching the nieuws collection. Set `draft: true`
+  // in the CMS and the article is absent from the build; flip it off to publish.
+  const posts = await getCollection("reviews", (post) => !post.data.draft);
 
   return posts.map((post) => ({
     params: { slug: slugFromEntryId(post.id) },
