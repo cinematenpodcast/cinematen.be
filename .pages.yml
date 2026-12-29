@@ -13,8 +13,9 @@ content:
     view:
       primary: title
       fields: [title, date, soort, draft]
-      sort: date
-      order: desc
+      default:
+        sort: date
+        order: desc
     fields:
       - name: layout
         type: string
@@ -81,8 +82,9 @@ content:
     view:
       primary: title
       fields: [title, date, soort, rating, featured, draft]
-      sort: date
-      order: desc
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         type: string
